@@ -3,7 +3,6 @@ import { User } from "../entities/User";
 import { Request, Response } from "express";
 
 const userRepository = Appdata.getRepository(User);
-
 export const createuser = async (req: Request, res: Response) => {
   try {
     const { firstname, lastname, email, age, isActive } = req.body;
@@ -15,6 +14,7 @@ export const createuser = async (req: Request, res: Response) => {
       age,
       isActive,
     });
+
     const saveuser = await userRepository.save(user);
     res.status(201).json(saveuser);
   } catch (error) {
@@ -55,7 +55,6 @@ export const updateuser = async (req: Request, res: Response) => {
     if (!user) {
       return res.status(404).json({ message: "user not found" });
     }
-
     const { firstname, lastname, email, age, isActive } = req.body;
 
     user.firstname = firstname;
